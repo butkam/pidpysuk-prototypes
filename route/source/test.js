@@ -1,0 +1,53 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  const errs = [];
+  p.on('pageerror', e => errs.push(e.message));
+  p.on('console', m => m.type() === 'error' && errs.push(m.text()));
+  const s = n => p.screenshot({ path: (process.env.SHOTS || '/tmp/') + 'route-' + n + '.png' });
+  const w = ms => p.waitForTimeout(ms);
+  await p.goto('http://localhost:8011/route/'); await w(300); await s('1');
+  await p.click('main [data-go="#/routes"]'); await w(200); await s('2');
+  await p.click('[data-go="#/routes/new"]'); await w(200);
+  await p.click('button[type=submit]'); await w(200); await s('3');
+  await p.fill('#route-name', 'Договори з постачальниками');
+  await p.click('#add'); await w(300); await s('4');
+  const pick = async (q, t) => {
+    if (!await p.$('[data-open] [data-list]')) await p.click('#add');
+    if (q) await p.keyboard.type(q);
+    await w(100);
+    await p.click(`[role=option]:has-text("${t}") >> nth=0`); await w(350);
+  };
+  await pick('', 'Бухгалтер'); await pick('', 'Директор'); await pick('шевч', 'Шевчук');
+  await pick('', 'Власник'); await pick('маяк', 'Зелений Маяк');
+  await w(300); await s('5');
+  await p.click('[data-pick]:has-text("Обрати") >> nth=0'); await w(300); await s('6');
+  await p.click('[role=option]:has-text("Бондар")'); await w(300);
+  const R = [];
+  for (const r of await p.$$('#stages .group\\/row')) R.push(await r.boundingBox());
+  await p.mouse.move(R[2].x + 10, R[2].y + 22); await p.mouse.down();
+  await p.mouse.move(R[2].x + 14, R[2].y + 10, { steps: 4 });
+  await p.mouse.move(R[1].x + 14, R[1].y + 22, { steps: 8 });
+  await w(200); await s('7'); await w(400); await p.mouse.up(); await w(400); await s('8');
+  console.log(JSON.stringify(await p.evaluate(() => form.stages.map(s => s.signers.map(o => o.key + '|' + label(o))))));
+  await p.hover('#stages .group\\/row >> nth=2');
+  await p.click('[data-rename] >> nth=2'); await w(100);
+  await p.keyboard.type('Другий директор'); await s('9');
+  await p.keyboard.press('Enter'); await w(200);
+  await p.click('button[type=submit]'); await w(600); await s('10');
+  await p.click('[data-menu] >> nth=0'); await w(200); await s('11');
+  await p.click('[data-del]'); await w(250); await s('12');
+  await p.click('[data-yes]'); await w(200);
+  await p.keyboard.press('h'); await p.keyboard.press('e'); await w(200); await s('13');
+  await p.goto('http://localhost:8011/route/#/routes/new'); await p.reload(); await w(200);
+  await p.click('#add');
+  for (const q of ['4127', '1234567', '12345678']) {
+    await p.fill('#add', q); await w(100);
+    console.log(q, '=>', JSON.stringify(await p.innerText('[data-open] [data-list]')));
+  }
+  await p.keyboard.press('Enter'); await w(100);
+  console.log(JSON.stringify(await p.innerText('#stages')));
+  console.log('ERR', errs);
+  await b.close();
+})();
