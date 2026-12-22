@@ -6,7 +6,7 @@ const TEAM=[
  {tin:2945160380,last:'Мельник',first:'Олена',role:'DIRECTOR',email:'melnyk@khvylia.example'},
  {tin:3259074111,last:'Шевчук',first:'Андрій',role:'DIRECTOR',email:'shevchuk@khvylia.example'},
  {tin:3012845799,last:'Бондар',first:'Ірина',role:'ACCOUNTANT',email:'bondar@khvylia.example'},
- {tin:3361502849,last:'Кравець',first:'Сергій',role:'ACCOUNTANT',email:'kravets@khvylia.example'},
+ {tin:3361502849,last:'Кравець',first:'Сергій',role:null,email:'kravets@khvylia.example'},
  {tin:2896331703,last:'Левченко',first:'Марія',role:'ACCOUNTANT',email:'levchenko@khvylia.example'},
 ];
 const PARTNERS=[

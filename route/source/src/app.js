@@ -15,7 +15,7 @@ const PRESETS=[
  ['Усі співробітники','Уся команда на момент надсилання',P('Усі співробітники',null,'ALL')],
 ];
 const members=role=>TEAM.filter(m=>!role||m.role===role);
-const defPlace=o=>{if(o.kind==='COMPANY')return P(o.name||'ЄДРПОУ '+o.edrpou,null,'COMPANY');const m=TEAM.find(t=>t.tin===o.tin);return m?P(ROLE[m.role],m.role):P('Підписант',null)};
+const defPlace=o=>{if(o.kind==='COMPANY')return P(o.name||'ЄДРПОУ '+o.edrpou,null,'COMPANY');const m=TEAM.find(t=>t.tin===o.tin);return m?.role?P(ROLE[m.role],m.role):P('Підписант',null)};
 const match=(q,...f)=>{const hay=f.filter(Boolean).join(' ').toLowerCase();return q.trim().toLowerCase().split(/\s+/).every(w=>hay.includes(w))};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plural=(n,a,b,c)=>{const r=new Intl.PluralRules('uk-UA').select(n);return n+' '+(r==='one'?a:r==='few'?b:c)};
@@ -157,7 +157,7 @@ const peopleGroups=(q,hidden,on,companies)=>{const ok=k=>!hidden.has(k),me=TEAM.
  return [
  ['Ти',ok('tin-'+ME)&&match(q,me.last,me.first,pad(ME),'я')?[{...memberItem(me,()=>on(person(ME))),aside:ROLE[me.role]}]:[]],
  companies&&['Мої компанії',match(q,COMPANY.name,COMPANY.code,'моя мої')&&ok('edrpou-'+COMPANY.code)?[{av:COAV(COMPANY.name,'size-8'),t:COMPANY.name,d:'ЄДРПОУ '+COMPANY.code,act:()=>on(company(COMPANY.code,COMPANY.name,true))}]:[]],
- ['Учасники',TEAM.filter(m=>m.tin!==ME&&ok('tin-'+m.tin)&&match(q,m.last,m.first,pad(m.tin),m.email,ROLE[m.role])).map(m=>({...memberItem(m,()=>on(person(m.tin)),1),aside:ROLE[m.role]}))],
+ ['Учасники',TEAM.filter(m=>m.tin!==ME&&ok('tin-'+m.tin)&&match(q,m.last,m.first,pad(m.tin),m.email,ROLE[m.role]??'')).map(m=>({...memberItem(m,()=>on(person(m.tin)),1),aside:ROLE[m.role]}))],
  ['Контрагенти',PARTNERS.filter(p=>companies||p.kind==='PERSON').filter(p=>ok(p.kind==='PERSON'?'tin-'+p.tin:'edrpou-'+p.edrpou)&&match(q,p.name,p.tin&&pad(p.tin),p.edrpou)).map(p=>p.kind==='PERSON'?{av:AV(initials(p.name),'size-8'),t:p.name,d:'РНОКПП '+pad(p.tin),act:()=>on(person(p.tin))}:{av:COAV(p.name,'size-8'),t:p.name,d:'ЄДРПОУ '+p.edrpou,act:()=>on(company(p.edrpou,p.name))})],
  ]};
 const byCode=(q,hidden,on,companies,groups)=>{const d=q.trim(),none=!groups.some(g=>g&&g[1].length);if(!none)return groups;

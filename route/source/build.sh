@@ -7,7 +7,7 @@ import re
 r=lambda p:open(p,encoding='utf8').read()
 fav=r('../../assets/favicon.svg')
 mark=re.sub(r'fill="#E7FF6F"','fill="#0a0a0a"',''.join(re.findall(r'<path[^>]*>(?:</path>)?',fav)),flags=re.I)
-js=r('src/data.js')+r('src/app.js').replace('{{MARK}}',mark)
+js=r('src/data.js')+r('src/app.js').replace('{{MARK}}',mark)+r('src/demo.js')
 html=f'''<!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Документи — Підписюк</title><link rel="icon" href="../assets/favicon.svg">
