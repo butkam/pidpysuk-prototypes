@@ -1,0 +1,23 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@source "./app.js";
+@source "./body.html";
+:root{--page:#faf9f7;--background:#fff;--foreground:#0a0a0a;--card:#fff;--card-foreground:#0a0a0a;--popover:#fff;--popover-foreground:#0a0a0a;--primary:#171717;--primary-foreground:#fafafa;--secondary:#f4f3f0;--muted:#f4f3f0;--muted-foreground:#6b6b6b;--accent:#f4f3f0;--accent-foreground:#171717;--destructive:oklch(57.7% .245 27.325);--border:#e9e7e2;--ring:#a6a29a;--edge:#0a0a0a17;--surface-pressed:#f0eeea;--surface-hover:#f5f4f1;--brand:#e7ff6f;--brand-foreground:#0a0a0a;--brand-edge:#c2db3a;--status-pending:#ece8ff;--status-pending-foreground:#4b33b5;--status-signed:#e6f4d2;--status-signed-foreground:#3e5f12;--status-signed-ring:#86b83a;--status-queued:#efeee9;--status-queued-foreground:#5c5b53;--highlight:#f4f1ff;--row-hover:#f3f2ee;--waiting-ring:#c4c4c4;--sidebar:#ffffff;--sidebar-foreground:#0a0a0a;--sidebar-accent:#f4f3f0;--sidebar-accent-foreground:#171717;--sidebar-border:#e9e7e2;--sidebar-ring:#a6a29a}
+@theme inline{
+--font-sans:"Fixel Text",ui-sans-serif,system-ui,sans-serif;
+--color-page:var(--page);--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);--color-destructive:var(--destructive);--color-border:var(--border);--color-ring:var(--ring);--color-edge:var(--edge);--color-surface-pressed:var(--surface-pressed);--color-surface-hover:var(--surface-hover);--color-brand:var(--brand);--color-brand-foreground:var(--brand-foreground);--color-brand-edge:var(--brand-edge);--color-status-pending:var(--status-pending);--color-status-pending-foreground:var(--status-pending-foreground);--color-status-signed:var(--status-signed);--color-status-signed-foreground:var(--status-signed-foreground);--color-status-signed-ring:var(--status-signed-ring);--color-status-queued:var(--status-queued);--color-status-queued-foreground:var(--status-queued-foreground);--color-highlight:var(--highlight);--color-row-hover:var(--row-hover);--color-waiting-ring:var(--waiting-ring);--color-sidebar:var(--sidebar);--color-sidebar-foreground:var(--sidebar-foreground);--color-sidebar-accent:var(--sidebar-accent);--color-sidebar-accent-foreground:var(--sidebar-accent-foreground);--color-sidebar-border:var(--sidebar-border);--color-sidebar-ring:var(--sidebar-ring);
+--radius-sm:4px;--radius-md:10px;--radius-lg:14px;--radius-xl:18px;--radius-2xl:26px;--radius-nav:19.6px;--radius-checkbox:4px;
+--container-page-narrow:51rem;--container-page-medium:59rem;--container-page-wide:72rem;
+--text-2xs:10px;--text-2xs--line-height:10px;
+--shadow-elevation-1:0 1px 1px 0 #0a0a120d,0 1px 2px 0 #0a0a120a,0 2px 4px -1px #0a0a1208;
+--shadow-elevation-2:0 1px 2px 0 #0a0a120a,0 2px 4px -1px #0a0a120a,0 4px 8px -2px #0a0a120d,0 8px 16px -4px #0a0a120a;
+--shadow-elevation-3:0 2px 4px -1px #0a0a120a,0 4px 8px -2px #0a0a120d,0 8px 16px -4px #0a0a120f,0 16px 32px -8px #0a0a1212,0 24px 48px -12px #0a0a120d;
+--shadow-inset-input:inset 0 1px 2px 0 #0a0a120f,inset 0 2px 4px -1px #0a0a1208;
+--shadow-inset-pressed:inset 0 1px 2px 0 #0a0a1214,inset 0 2px 3px -1px #0a0a120d;
+}
+@utility no-scrollbar{scrollbar-width:none;&::-webkit-scrollbar{display:none}}
+@layer base{*{border-color:var(--border);outline-color:var(--ring)}body{background-color:var(--page);color:var(--foreground)}html{scrollbar-gutter:stable;font-family:"Fixel Text",ui-sans-serif,system-ui,sans-serif}}
+#help{position:fixed;right:16px;bottom:16px;z-index:120;width:320px;border-radius:14px;background:#171717;color:#fff;padding:16px;font-size:13px;line-height:20px}
+#help[hidden]{display:none}
+#help kbd{display:inline-block;min-width:22px;margin-right:6px;text-align:center;border-radius:5px;background:#ffffff2b;font:500 12px/20px "Fixel Text"}
+.wave{background-image:url("data:image/svg+xml,%3csvg%20width='18'%20height='4'%20viewBox='0%200%2018%204'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M0%202C3%200%206%200%209%202C12%204%2015%204%2018%202'%20stroke='%23E9E7E2'%20stroke-linecap='round'/%3e%3c/svg%3e")}
